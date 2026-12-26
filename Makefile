@@ -6,8 +6,8 @@ PYTHON  ?= python3
 MODEL   := src/queue.c
 HEADERS := src/queue.h
 
-.PHONY: all test check clean
-all: test_queue
+.PHONY: all test check clean theory-figs
+all: test_queue theory_figs
 
 test_queue: $(MODEL) tests/test_queue.c $(HEADERS) tests/check.h
 	$(CC) $(CFLAGS) -o $@ $(MODEL) tests/test_queue.c $(LDLIBS)
@@ -15,6 +15,14 @@ test_queue: $(MODEL) tests/test_queue.c $(HEADERS) tests/check.h
 # Unit tests of the models against theory.
 test: test_queue
 	./test_queue
+
+# Regenerates the figures of docs/theory and docs/theory/figures/values.md.
+theory_figs: $(MODEL) src/svg.c tests/theory_figs.c $(HEADERS) src/svg.h
+	$(CC) $(CFLAGS) -o $@ $(MODEL) src/svg.c tests/theory_figs.c $(LDLIBS)
+
+theory-figs: theory_figs
+	mkdir -p docs/theory/figures
+	./theory_figs docs/theory/figures
 
 # Build and tests.
 check: all test
