@@ -2,15 +2,44 @@
 
 Computer and systems engineering in C11: queueing, caching, scheduling, congestion control and reliability, each checked against theory.
 
-Plain C11 with only `libm`. Every law, formula or theorem the code relies on is stated in the theory handbook (`docs/theory`) with a figure, the function that implements it and the test that checks it numerically.
+Plain C11 with only `libm`. Every law, formula or theorem the code relies on is stated in the theory handbook ([docs/theory](docs/theory/README.md)) with a figure, the function that implements it and the test that checks it numerically.
 
-## Status
+## Models
 
-Work in progress. The first model and the theory handbook skeleton come in M1.
+### The M/M/1 queue and Little's law
+
+A single server fed by Poisson arrivals with exponential service times keeps a customer for $W = 1 / (\mu - \lambda)$ on average and holds $L = \rho / (1 - \rho)$ customers, so the time in the system grows like $1 / (1 - \rho)$ as the load $\rho = \lambda / \mu$ approaches 1. Little's law $L = \lambda W$ ties the two together for any system. `mm1_simulate` simulates the queue event by event (Lindley's recursion for the departure times, xoshiro256\*\* for the random numbers) and measures the averages over a window after a warm-up; `mm1_theory` gives the closed forms. The tests compare them through 99.9 % confidence intervals over 20 replications with a fixed seed, all settings fixed before the model was written ([src/queue.c](src/queue.c), theory in [docs/theory/01-mm1-little.md](docs/theory/01-mm1-little.md)).
+
+![Mean time in system of an M/M/1 queue](docs/theory/figures/mean-time.svg)
+
+![Little's law, replication by replication](docs/theory/figures/little.svg)
+
+What `make test` compares with theory (measured on the current code, μ = 1, 20 replications of 5 × 10⁵ time units each):
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Mean time in system at ρ = 0.5, 0.8, 0.9 | 1.995 ± 0.012, 4.981 ± 0.084, 9.899 ± 0.300 | 1 / (μ − λ) = 2, 5, 10 | theory inside the 99.9 % interval; half-width at most 5 % |
+| Mean number in system at ρ = 0.5, 0.8, 0.9 | 0.998 ± 0.007, 3.985 ± 0.069, 8.910 ± 0.275 | ρ / (1 − ρ) = 1, 4, 9 | the same |
+| Little residuals L − λW and Lq − λWq | means within 0.00002 of 0 with half-widths at most 0.00018; at most 2.1 × 10⁻⁴ of L in any replication | 0 | 0 inside the 99.9 % interval; half-width at most 1 % of L |
+| Busy fraction of the server | 0.4998 ± 0.0013, 0.7998 ± 0.0017, 0.8999 ± 0.0017 | ρ | ρ inside the 99.9 % interval; half-width at most 1 % of ρ |
+| Closed forms ρ, L, Lq, W, Wq | `mm1_theory` for four rate pairs | written out in the test | 10⁻¹² relative |
+| Bad input | 17 of 17 refused, 2 of 2 good calls solved | refused | exact |
+
+## Running
+
+```sh
+make               # build the tests and the figure generator
+make test          # the models against theory (under a second)
+make check         # build, tests and the theory handbook check
+make theory-figs   # regenerate docs/theory/figures and values.md
+make theory-check  # docs/theory against the code
+```
+
+Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard library only).
 
 ## Planned models
 
-Computer and systems engineering: M/M/1 queue and Little's law, M/M/c queue and the Erlang C formula, Cache hit rates under LRU, CPU scheduling policies, TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
+Computer and systems engineering: M/M/c queue and the Erlang C formula, Cache hit rates under LRU, CPU scheduling policies, TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
 
 ## License
 
