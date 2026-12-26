@@ -1,0 +1,59 @@
+# Theory handbook
+
+Why the models are correct, from the repository alone: every law and formula the code relies on, each stated in Markdown **with a figure**, its assumptions, a derivation outline or a reference, the place in the code that implements it, and the test that checks it numerically within a stated tolerance.
+
+- Conventions: time is measured in units of the mean service time, so the service rate is $\mu = 1$ unless stated otherwise; $\lambda$ is the arrival rate and $\rho = \lambda / \mu$ the load. $N(t)$ is the number of customers in the system (waiting or in service) at time $t$, $L$ its long-run time average and $L_q$ that of the number waiting; $W$ is the mean time a customer spends in the system and $W_q$ the mean time it waits before service starts.
+- The reference values are the closed forms of queueing theory, written out in the tests independently of `src/queue.c`.
+- The model is a simulation driven by pseudo-random numbers, so it is compared with theory through confidence intervals over independent replications with a fixed seed; the seed, the run lengths and the interval are fixed below, before the model was written, and are not tuned afterwards.
+- Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
+- `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
+
+## Pages
+
+1. [The M/M/1 queue and Little's law](01-mm1-little.md) — the mean time in system and the mean number in system of a single-server queue, and the law that ties them together
+
+## How the pieces depend on each other
+
+```mermaid
+flowchart TD
+    S01["S01 M/M/1: W = 1/(mu - lambda), L = rho/(1 - rho)"] --> S02["S02 Little's law: L = lambda W, Lq = lambda Wq, busy fraction = rho"]
+```
+
+## Coverage: statement → page → figure → code → test
+
+| ID | Statement | Page | Figure | Code | Test |
+|---|---|---|---|---|---|
+| S01 | In an M/M/1 queue with $\lambda < \mu$, the number in system in the steady state is geometric, $P(N = n) = (1 - \rho) \rho^n$, so $L = \rho / (1 - \rho)$ and $L_q = \rho^2 / (1 - \rho)$, and the mean time in system is $W = 1 / (\mu - \lambda)$ with mean wait $W_q = \rho / (\mu - \lambda)$ | [1](01-mm1-little.md) | `figures/mean-time.svg` | `src/queue.c#mm1_theory`, `src/queue.c#mm1_simulate` | `tests/test_queue.c#test_mm1_theory`, `tests/test_queue.c#test_mm1_mean_time` |
+| S02 | Little's law: in any queueing system in the steady state, the mean number in the system equals the arrival rate times the mean time spent in it, $L = \lambda W$; applied to the waiting line it gives $L_q = \lambda W_q$, and applied to the server alone it gives a busy fraction of $\lambda / \mu = \rho$ | [1](01-mm1-little.md) | `figures/little.svg` | `src/queue.c#mm1_simulate` | `tests/test_queue.c#test_little_law`, `tests/test_queue.c#test_rejects_bad_input` |
+
+## Simulation runs and confidence intervals
+
+These settings were fixed and committed before the model was written. They are not changed to make a check pass; a failing check with these settings is a finding about the model.
+
+- **Pseudo-random numbers.** xoshiro256\*\* (Blackman and Vigna), its state filled from the 64-bit seed by splitmix64. A uniform number is $u = (\lfloor x / 2^{11} \rfloor + 0.5) / 2^{53}$ for the 64-bit output $x$, so $0 < u < 1$; an exponential time with rate $r$ is $-\ln(u) / r$.
+- **Seed.** Replication $i = 0, 1, \dots, 19$ is run with seed `20261226 + i`. A fixed seed makes every run of `make test` give the same numbers, so a pass or a failure can be reproduced exactly.
+- **Run length.** Each replication starts empty, runs a warm-up of 10⁴ time units that is discarded, then measures over a window of $5 \times 10^5$ time units. The slowest load checked, $\rho = 0.9$, has a relaxation time of $1 / (\mu (1 - \sqrt{\rho})^2) \approx 380$ time units (Morse), so the warm-up is about 26 relaxation times and the bias left from the empty start is far below the statistical error.
+- **Loads.** $\rho = 0.5, 0.8$ and $0.9$ with $\mu = 1$; each has 20 replications.
+- **Confidence interval.** For an estimate with replication values $x_1, \dots, x_R$ ($R = 20$), mean $\bar{x}$ and sample standard deviation $s$, the 99.9 % interval is $\bar{x} \pm h$ with $h = t\, s / \sqrt{R}$ and $t = t_{0.9995, 19} = 3.883$ (Student's t; the replications are independent, and each replication average over a long window is close to normal). A check passes when the theoretical value lies inside the interval.
+- **Why 99.9 %.** There are 15 interval checks (five per load, below). If the model is right, each fails with probability 0.001, so the chance that a correct model fails any of them is at most 1.5 % (the union bound). A 95 % interval would fail a correct model in more than half of the runs of such a family.
+- **Precision bounds.** An interval that is too wide would let a poor model pass, so every check also asks for a narrow interval: $h$ at most 5 % of the theoretical $W$ or $L$, at most 1 % of $L$ for the Little residuals and at most 1 % of $\rho$ for the busy fraction. The asymptotic variance of the time-average number in an M/M/1 system, $2 \rho (1 + 4\rho - 4\rho^2 + \rho^3) / (\mu (1 - \rho)^4)$ per unit time (Whitt, *Planning queueing simulations*, Management Science 35, 1989), predicts a half-width of about 0.7 %, 1.4 % and 2.7 % of $L$ for $\rho = 0.5, 0.8, 0.9$ with these run lengths, so the 5 % bound leaves room while still rejecting a run that is far too short or far too noisy.
+- **Counts.** Every check needs all 20 replications of its load to have run, with finite outputs, and each replication to have counted at least $0.9 \lambda \times 5 \times 10^5$ arrivals in its window (the expected count is $\lambda \times 5 \times 10^5$, with a standard deviation below 0.3 % of it).
+
+## Checks and tolerances
+
+Every simulation starts from outputs filled with NaN, a value that is not a number counts as a failure, and the largest error over a set of values keeps a NaN.
+
+| Test | What is compared | Tolerance |
+|---|---|---|
+| `test_mm1_theory` | `mm1_theory` against $\rho = \lambda / \mu$, $L = \rho / (1 - \rho)$, $L_q = \rho^2 / (1 - \rho)$, $W = 1 / (\mu - \lambda)$ and $W_q = \rho / (\mu - \lambda)$ written out in the test, for $(\lambda, \mu) = (0.5, 1), (0.8, 1), (0.9, 1), (3, 4)$ | 10⁻¹² relative |
+| `test_mm1_mean_time` | for $\rho = 0.5, 0.8, 0.9$: the mean over 20 replications of the simulated $W$ and of the time-average $L$ against $1 / (\mu - \lambda)$ and $\rho / (1 - \rho)$; all 20 replications run, each with enough arrivals | theory inside the 99.9 % interval; $h \le$ 5 % of theory |
+| `test_little_law` | for $\rho = 0.5, 0.8, 0.9$: the replication residuals $L - \hat\lambda W$ and $L_q - \hat\lambda W_q$, with $\hat\lambda$ the measured arrival rate, against 0, and the busy fraction against $\rho$; all 20 replications run, each with enough arrivals | 0 or $\rho$ inside the 99.9 % interval; $h \le$ 1 % of $L$ or of $\rho$ |
+| `test_rejects_bad_input` | `mm1_theory` and `mm1_simulate` with $\lambda \le 0$, $\mu \le 0$, $\lambda \ge \mu$, a NaN rate, a negative warm-up and a zero window return $-1$, while a good run is solved | exact |
+
+## Public functions that state no law
+
+These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
+
+| Function | What it is |
+|---|---|
+| `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
