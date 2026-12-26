@@ -78,11 +78,11 @@ static int mean_time(void)
         ly[i] = 1 / (1 - lx[i]);
     }
     Series s[4] = {{"1 / (mu - lambda)", lx, ly, NLINE, "#1f77b4", SVG_LINE},
-                   {"mm1_simulate, mean of 20 runs", rho, w, NRHO, "#d62728", SVG_DOTS},
                    {"99.9 % interval, upper end", rho, hi, NRHO, "#f4a3a3", SVG_DOTS},
-                   {"99.9 % interval, lower end", rho, lo, NRHO, "#f4a3a3", SVG_DOTS}};
+                   {"99.9 % interval, lower end", rho, lo, NRHO, "#f4a3a3", SVG_DOTS},
+                   {"mm1_simulate, mean of 20 runs", rho, w, NRHO, "#d62728", SVG_DOTS}};
     Chart ch = {"Mean time in system of an M/M/1 queue", "load rho = lambda / mu",
-                "mean time in system W (mean service times)", 0, 1, 0, 12, NULL, 0, 5};
+                "mean time in system W (mean service times)", 0, 1, 0, 16, NULL, 0, 4};
     return svg_plot(path("mean-time.svg"), &ch, s, 4);
 }
 
@@ -95,7 +95,7 @@ static int little(void)
                                    "replications, rho = 0.9"};
     static MM1Run runs[R];
     static double x[3][R], y[3][R];
-    double line[2] = {0, 11};
+    double line[2] = {0, 14};
     Series s[4] = {{"L = lambda W", line, line, 2, "#1f77b4", SVG_LINE}};
     for (int l = 0; l < 3; l++) {
         double d[R], b[R], mean, half, bmean, bhalf, worst = 0;
@@ -120,7 +120,7 @@ static int little(void)
         s[l + 1] = p;
     }
     Chart ch = {"Little's law, replication by replication", "measured arrival rate x mean time in system",
-                "time-average number in system L", 0, 11, 0, 11, NULL, 0, 11};
+                "time-average number in system L", 0, 14, 0, 14, NULL, 0, 7};
     return svg_plot(path("little.svg"), &ch, s, 4);
 }
 

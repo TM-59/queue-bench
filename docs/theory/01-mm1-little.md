@@ -20,7 +20,7 @@ With $\mu = 1$: at $\rho = 0.5$, $W = 2$ and $L = 1$; at $\rho = 0.8$, $W = 5$ a
 
 ![Mean time in system against the load](figures/mean-time.svg)
 
-*Figure: the mean time in system $W$ against the load $\rho$ with $\mu = 1$, from $1 / (\mu - \lambda)$ (line) and from `mm1_simulate` (dots, the mean over 20 replications of the settings in the handbook, with the ends of the 99.9 % interval as smaller dots).*
+*Figure: the mean time in system $W$ against the load $\rho$ with $\mu = 1$, from $1 / (\mu - \lambda)$ (line) and from `mm1_simulate` (dots, the mean over 20 replications of the settings in the handbook, with the ends of the 99.9 % interval as lighter dots).*
 
 **Assumptions and where they break.** Poisson arrivals (independent customers, no batches, a rate that does not change in time), exponential service times independent of the arrivals, one server, an unlimited waiting room, no customer leaving the line, and the steady state, reached only after the start-up transient has died out. Real service times are rarely exponential: with a general service time the M/G/1 queue has $W_q = \lambda\, E[S^2] / (2 (1 - \rho))$ (Pollaczek–Khinchine), which equals the M/M/1 value only when the squared coefficient of variation of the service time is 1. Near $\rho = 1$ the steady state is reached ever more slowly, about $1 / (\mu (1 - \sqrt\rho)^2)$ time units, and the averages of a finite run scatter widely; that is why the checks stop at $\rho = 0.9$ and use long runs.
 
