@@ -6,7 +6,7 @@ PYTHON  ?= python3
 MODEL   := src/queue.c
 HEADERS := src/queue.h
 
-.PHONY: all test check clean theory-figs
+.PHONY: all test check clean theory-figs theory-check
 all: test_queue theory_figs
 
 test_queue: $(MODEL) tests/test_queue.c $(HEADERS) tests/check.h
@@ -24,8 +24,13 @@ theory-figs: theory_figs
 	mkdir -p docs/theory/figures
 	./theory_figs docs/theory/figures
 
-# Build and tests.
-check: all test
+# Fails when a statement has no figure, a figure or link is broken, a function or test named in
+# docs/theory is gone, or a public function is undocumented.
+theory-check:
+	$(PYTHON) scripts/theory_check.py
+
+# Build, tests and the theory handbook check.
+check: all test theory-check
 
 clean:
 	rm -f test_queue theory_figs
