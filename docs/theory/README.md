@@ -13,6 +13,7 @@ Why the models are correct, from the repository alone: every law and formula the
 1. [The M/M/1 queue and Little's law](01-mm1-little.md) — the mean time in system and the mean number in system of a single-server queue, and the law that ties them together
 2. [The M/M/c queue and the Erlang C formula](02-mmc-erlang.md) — the probability that a customer has to wait for one of several servers, and how long the wait then is
 3. [Hit rates of an LRU cache](03-lru-che.md) — the exact hit rate for a few items, and the Che approximation for many
+4. [CPU scheduling](04-scheduling.md) — why the shortest job goes first, and what preemption and round robin change
 
 ## How the pieces depend on each other
 
@@ -23,6 +24,8 @@ flowchart TD
     S02 --> S03
     S03 --> S04["S04 the wait of those who wait is exponential, rate c mu - lambda"]
     S05["S05 LRU under independent requests: exact hit rate as a sum over the contents"] --> S06["S06 Che approximation: one characteristic time for all items"]
+    S01 --> S08
+    S07["S07 shortest job first: least mean wait of jobs ready together"] --> S08["S08 arrivals: shortest remaining time is least; round robin shares equally"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -35,6 +38,8 @@ flowchart TD
 | S04 | The wait exceeds $t$ with probability $C(c, a)\, e^{-(c\mu - \lambda) t}$ | [2](02-mmc-erlang.md) | `figures/wait-tail.svg` | `src/erlang.c#mmc_wait_tail`, `src/erlang.c#mmc_simulate` | `tests/test_erlang.c#test_wait_tail`, `tests/test_erlang.c#test_mmc_simulation` |
 | S05 | Under independent requests an LRU cache holds $i_1, \dots, i_C$ in this order of last use with probability $\prod_k q_{i_k} / (1 - q_{i_1} - \dots - q_{i_{k-1}})$, and the hit rate is the mean of $q_{i_1} + \dots + q_{i_C}$ | [3](03-lru-che.md) | `figures/lru-small.svg` | `src/lru.c#lru_simulate`, `src/lru.c#zipf_popularity` | `tests/test_lru.c#test_lru_exact`, `tests/test_lru.c#test_zipf_popularity` |
 | S06 | With $t_C$ from $\sum (1 - e^{-q_i t_C}) = C$ the hit rate is close to $\sum q_i (1 - e^{-q_i t_C})$ | [3](03-lru-che.md) | `figures/lru-che.svg` | `src/lru.c#che_time`, `src/lru.c#che_hit_rate`, `src/lru.c#lru_simulate` | `tests/test_lru.c#test_che_time`, `tests/test_lru.c#test_che_hit_rate` |
+| S07 | For jobs ready together, increasing order of processor time gives the least mean wait, $\frac{1}{n} \sum_k (n - k)\, p_{(k)}$ | [4](04-scheduling.md) | `figures/sched-batch.svg` | `src/sched.c#sched_run` | `tests/test_sched.c#test_sched_by_hand`, `tests/test_sched.c#test_sjf_is_least` |
+| S08 | With arrivals the shortest remaining time gives the least mean wait; round robin with quantum $q$ ends job $k$ at $\sum_j \min(p_j, p_k)$ up to $(n - 1) q$ | [4](04-scheduling.md) | `figures/sched-load.svg` | `src/sched.c#sched_run` | `tests/test_sched.c#test_srtf_is_least`, `tests/test_sched.c#test_round_robin_shares` |
 
 ## Simulation runs and confidence intervals
 
@@ -69,6 +74,11 @@ Every simulation starts from outputs filled with NaN, a value that is not a numb
 | `test_che_time` | 10000 items, exponents 0, 0.6, 1.2, capacities 1, 100, 1000, 9000: the equation of $t_C$, the sum of the hit rate, and $C / n$ for equal popularities | 10⁻⁹ relative |
 | `test_che_hit_rate` | 10000 items, exponents 0.8 and 1.2, capacities 100, 300, 1000, 3000: the mean hit rate of 20 replications against the approximation | 2 %; $h \le$ 0.5 % of the mean |
 | `test_lru_refuses` | capacities that are not between 1 and $n - 1$, popularities that are not positive, bad counts and exponents | exact |
+| `test_sched_by_hand` | five schedules of three jobs worked out by hand | exact |
+| `test_sjf_is_least` | 200 workloads of 7 jobs: shortest job first against the least of all orders; 1000 workloads of 50 jobs: against the closed form, and below first come first served and round robin on each | 10⁻¹² relative; every workload |
+| `test_srtf_is_least` | 2000 workloads of 50 jobs arriving at 80 % load: shortest remaining time not above the other three on each; shortest job first below first come first served and round robin on average | 10⁻¹² |
+| `test_round_robin_shares` | quanta 0.1, 0.01, 0.001, 100 workloads of 50 jobs: completion times against $\sum_j \min(p_j, p_k)$ | $(n - 1)\, q$ |
+| `test_sched_refuses` | no jobs, negative arrivals, empty bursts, no quantum, an unknown policy | exact |
 
 ## Public functions that state no law
 

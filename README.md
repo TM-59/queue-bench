@@ -37,6 +37,12 @@ A cache that throws out the least recently used item serves a fraction of the re
 
 ![Hit rate against the capacity](docs/theory/figures/lru-che.svg)
 
+### CPU scheduling
+
+The order in which jobs get the processor does not change the work but changes the wait. `sched_run` simulates first come first served, shortest job first, shortest remaining time first and round robin ([src/sched.c](src/sched.c), theory in [docs/theory/04-scheduling.md](docs/theory/04-scheduling.md)). For jobs that are ready together shortest job first is the best of all orders, checked against exhaustive search, and halves the mean wait of 50 jobs from 24.6 to 12.3 mean processor times, below first come first served and round robin on 1000 of 1000 random workloads. When jobs arrive over time the shortest remaining time is the best.
+
+![Mean wait of four policies against the load](docs/theory/figures/sched-load.svg)
+
 ## Running
 
 ```sh
@@ -51,7 +57,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Computer and systems engineering: CPU scheduling policies, TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
+Computer and systems engineering: TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
 
 ## License
 

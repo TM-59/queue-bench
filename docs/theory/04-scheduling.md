@@ -10,7 +10,7 @@ $$\bar W_{\min} = \frac{1}{n} \sum_{k=1}^{n} (n - k)\, p_{(k)}, \qquad p_{(1)} \
 
 ![Mean wait of three policies against the number of jobs](figures/sched-batch.svg)
 
-*Figure: mean wait of $n$ jobs that are ready together, with exponential times of mean 1, averaged over 400 workloads: `sched_run` for shortest job first, first come first served and round robin with quantum 0.1 (dots), and the expected values for the first two, $(n - 1)/4$ and $(n - 1)/2$ (lines).*
+*Figure: mean wait of $n$ jobs that are ready together, with exponential times of mean 1, averaged over 400 workloads: `sched_run` for shortest job first and first come first served (dots) with their expected values $(n - 1)/4$ and $(n - 1)/2$ (lines), and for round robin with quantum 0.1 (green line), which waits as long as first come first served.*
 
 **Assumptions and where they break.** One processor, times known in advance, switching costs nothing. Real schedulers do not know the times and have to guess them from the past; round robin needs no such knowledge and answers every job soon, which the mean wait does not show.
 
@@ -18,7 +18,7 @@ $$\bar W_{\min} = \frac{1}{n} \sum_{k=1}^{n} (n - k)\, p_{(k)}, \qquad p_{(1)} \
 
 **Code.** `sched_run` in `src/sched.c` simulates the four policies from one event (an arrival, a completion, the end of a quantum) to the next.
 
-**Check.** `test_sched_by_hand`: five schedules of three jobs worked out by hand, exactly. `test_sjf_is_least`: on 200 workloads of 7 jobs the mean wait is the least over all 5040 orders, and on 1000 workloads of 50 jobs it has the closed form, both to $1 \times 10^{-12}$ relative; it lies below first come first served and round robin on every one of the 1000. `test_sched_refuses`: bad input is refused.
+**Check.** `test_sched_by_hand`: five schedules of three jobs worked out by hand, exactly. `test_sjf_is_least`: on 200 workloads of 7 jobs the mean wait is the least over all 5040 orders, and on 1000 workloads of 50 jobs it has the closed form, both to $1 \times 10^{-12}$ relative; it lies below first come first served and round robin on every one of the 1000. `test_sched_refuses`: bad input is refused. Measured: within $9 \times 10^{-16}$; mean waits 12.288, 24.584 and 24.568 for 50 jobs.
 
 ## S08 — With arrivals, the shortest remaining time; and what round robin does
 
@@ -30,7 +30,7 @@ $$C_k = \sum_{j=1}^{n} \min(p_j, p_k), \quad \text{up to } (n - 1)\, q.$$
 
 ![Mean wait of four policies against the load](figures/sched-load.svg)
 
-*Figure: mean wait against the load for jobs with exponential times of mean 1 that arrive at random, 100 workloads of 2000 jobs each: `sched_run` for the four policies (dots) and the M/M/1 wait $\rho / (1 - \rho)$ (line), which first come first served and equal sharing both have.*
+*Figure: mean wait against the load for jobs with exponential times of mean 1 that arrive at random, 100 workloads of 2000 jobs each: `sched_run` for three policies (dots) and for round robin with quantum 0.1 (green line, on the dots of first come first served), and the M/M/1 wait $\rho / (1 - \rho)$ (grey line), which first come first served and equal sharing both have.*
 
 **Assumptions and where they break.** Those of S07. Preferring short jobs can starve long ones when the load is high.
 
@@ -38,4 +38,4 @@ $$C_k = \sum_{j=1}^{n} \min(p_j, p_k), \quad \text{up to } (n - 1)\, q.$$
 
 **Code.** `sched_run` with `SCHED_SRTF` and `SCHED_RR`.
 
-**Check.** `test_srtf_is_least`: on 2000 workloads of 50 jobs arriving at 80 % load the shortest remaining time is never above another policy, and shortest job first is on average below first come first served and round robin. `test_round_robin_shares`: for quanta 0.1, 0.01 and 0.001 all completions of 100 workloads of 50 jobs are within $(n - 1)\,q$ of the sum above.
+**Check.** `test_srtf_is_least`: on 2000 workloads of 50 jobs arriving at 80 % load the shortest remaining time is never above another policy, and shortest job first is on average below first come first served and round robin. `test_round_robin_shares`: for quanta 0.1, 0.01 and 0.001 all completions of 100 workloads of 50 jobs are within $(n - 1)\,q$ of the sum above. Measured: mean waits 0.954 (shortest remaining time), 1.395 (shortest job), 2.496 (round robin) and 2.499 (first come); completions within 4.42, 0.470 and 0.0479 where 4.9, 0.49 and 0.049 are allowed.
