@@ -6,7 +6,7 @@ Why the models are correct, from the repository alone: every law and formula the
 - The reference values are the closed forms of queueing theory, written out in the tests independently of `src/queue.c`.
 - The model is a simulation driven by pseudo-random numbers, so it is compared with theory through confidence intervals over independent replications with a fixed seed; the seed, the run lengths and the interval are fixed below, before the model was written, and are not tuned afterwards.
 - Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
-- `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
+- `make theory-check` fails when a statement has no figure, a link or figure is broken, a legend covers data, a referenced function or test no longer exists, or a public function is missing from the tables below.
 
 ## Pages
 
