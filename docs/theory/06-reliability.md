@@ -18,7 +18,7 @@ $$R_{\text{series}} = \prod_{i=1}^{n} p_i, \qquad R_{\text{parallel}} = 1 - \pro
 
 **Code.** `reliability_series` and `reliability_parallel` in `src/reliability.c`; `reliability_simulate` draws the state of every component.
 
-**Check.** `test_series_parallel`: for 200 random systems of 1 to 10 components both agree with the sum over all $2^n$ states to $1 \times 10^{-12}$. `test_reliability_monte_carlo`: for eight systems, five of them series or parallel, the working fraction of $10^6$ trials lies within the 99.9 % interval $\pm 3.291 \sqrt{R(1 - R) / 10^6}$ of that sum. `test_reliability_refuses`: bad input is refused.
+**Check.** `test_series_parallel`: for 200 random systems of 1 to 10 components both agree with the sum over all $2^n$ states to $1 \times 10^{-12}$. `test_reliability_monte_carlo`: for eight systems, five of them series or parallel, the working fraction of $10^6$ trials lies within the 99.9 % interval $\pm 3.291 \sqrt{R(1 - R) / 10^6}$ of that sum. `test_reliability_refuses`: bad input is refused. Measured: within $2 \times 10^{-15}$ of the sum over the states, and all eight fractions inside their intervals.
 
 ## S12 — At least k of n
 
@@ -40,4 +40,4 @@ $$T_{k/n} = \frac{1}{\lambda} \sum_{j=k}^{n} \frac{1}{j}.$$
 
 **Code.** `reliability_k_of_n` in `src/reliability.c`.
 
-**Check.** `test_k_of_n`: for 200 random systems and every $k$ the recurrence agrees with the sum over all states, and at $k = n$ and $k = 1$ with S11, to $1 \times 10^{-12}$; two of three with $p = 0.9$ is $0.972$. `test_reliability_monte_carlo`: the three systems 2 of 3, 3 of 5 and 5 of 8 as in S11. `test_mean_lifetime`: the integral of $R_{k/n}(e^{-t})$ over time agrees with the sum of $1/j$ to $1 \times 10^{-9}$ relative for four systems.
+**Check.** `test_k_of_n`: for 200 random systems and every $k$ the recurrence agrees with the sum over all states, and at $k = n$ and $k = 1$ with S11, to $1 \times 10^{-12}$; two of three with $p = 0.9$ is $0.972$. `test_reliability_monte_carlo`: the three systems 2 of 3, 3 of 5 and 5 of 8 as in S11. `test_mean_lifetime`: the integral of $R_{k/n}(e^{-t})$ over time agrees with the sum of $1/j$ to $1 \times 10^{-9}$ relative for four systems. Measured: within $2 \times 10^{-15}$, and mean lifetimes within $4 \times 10^{-12}$.

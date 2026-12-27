@@ -49,6 +49,12 @@ A TCP sender adds one segment per round trip to its window and halves it at ever
 
 ![Throughput times the square root of the loss rate](docs/theory/figures/aimd-throughput.svg)
 
+### Series and parallel reliability
+
+A system that needs all of its independent components works with the product of their probabilities; one that needs a single component fails only with the product of the failure probabilities. Ten components of 0.9 in series work with 0.35, ten of 0.5 in parallel with 0.999. `reliability_k_of_n` covers everything in between ([src/reliability.c](src/reliability.c), theory in [docs/theory/06-reliability.md](docs/theory/06-reliability.md)); it agrees with the sum over all states, and a million simulated trials lie inside the 99.9 % interval for eight systems.
+
+![Reliability over time](docs/theory/figures/reliability-time.svg)
+
 ## Running
 
 ```sh
@@ -63,7 +69,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Computer and systems engineering: Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
+Computer and systems engineering: Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
 
 ## License
 

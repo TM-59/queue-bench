@@ -15,6 +15,7 @@ Why the models are correct, from the repository alone: every law and formula the
 3. [Hit rates of an LRU cache](03-lru-che.md) — the exact hit rate for a few items, and the Che approximation for many
 4. [CPU scheduling](04-scheduling.md) — why the shortest job goes first, and what preemption and round robin change
 5. [TCP congestion control](05-aimd.md) — how additive increase and multiplicative decrease tie the throughput to the square root of the loss rate
+6. [Series and parallel reliability](06-reliability.md) — systems that need all, one or some of their components, and how long they live
 
 ## How the pieces depend on each other
 
@@ -28,6 +29,7 @@ flowchart TD
     S01 --> S08
     S07["S07 shortest job first: least mean wait of jobs ready together"] --> S08["S08 arrivals: shortest remaining time is least; round robin shares equally"]
     S09["S09 periodic losses: 1.22 MSS / (RTT sqrt p)"] --> S10["S10 random losses: 1.31 MSS / (RTT sqrt p)"]
+    S11["S11 series: product of p; parallel: 1 - product of (1 - p)"] --> S12["S12 at least k of n; mean lifetime sum 1 / j"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -44,6 +46,8 @@ flowchart TD
 | S08 | With arrivals the shortest remaining time gives the least mean wait; round robin with quantum $q$ ends job $k$ at $\sum_j \min(p_j, p_k)$ up to $(n - 1) q$ | [4](04-scheduling.md) | `figures/sched-load.svg` | `src/sched.c#sched_run` | `tests/test_sched.c#test_srtf_is_least`, `tests/test_sched.c#test_round_robin_shares` |
 | S09 | With every $(1/p)$-th segment lost, AIMD carries $\sqrt{3/2}\, \mathrm{MSS} / (\mathrm{RTT} \sqrt p)$ | [5](05-aimd.md) | `figures/aimd-window.svg` | `src/aimd.c#aimd_periodic`, `src/aimd.c#aimd_simulate` | `tests/test_aimd.c#test_aimd_periodic` |
 | S10 | With independent random losses the constant is $1.3098\dots$ | [5](05-aimd.md) | `figures/aimd-throughput.svg` | `src/aimd.c#aimd_random`, `src/aimd.c#aimd_simulate` | `tests/test_aimd.c#test_aimd_random` |
+| S11 | Independent components work with $\prod p_i$ in series and $1 - \prod (1 - p_i)$ in parallel | [6](06-reliability.md) | `figures/reliability-size.svg` | `src/reliability.c#reliability_series`, `src/reliability.c#reliability_parallel`, `src/reliability.c#reliability_simulate` | `tests/test_reliability.c#test_series_parallel`, `tests/test_reliability.c#test_reliability_monte_carlo` |
+| S12 | At least $k$ of $n$ by the recurrence over the components; with exponential lifetimes of mean 1 the system lives $\sum_{j=k}^{n} 1/j$ on average | [6](06-reliability.md) | `figures/reliability-time.svg` | `src/reliability.c#reliability_k_of_n` | `tests/test_reliability.c#test_k_of_n`, `tests/test_reliability.c#test_mean_lifetime` |
 
 ## Simulation runs and confidence intervals
 
@@ -86,6 +90,11 @@ Every simulation starts from outputs filled with NaN, a value that is not a numb
 | `test_aimd_periodic` | the law against $1/p$ segments in $W/2$ round trips; the simulated sawtooth against the law for $p = 10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}$; the constant against 1.22 | 10⁻¹² relative; 5 % at $10^{-2}$, 1 % below; rounding |
 | `test_aimd_random` | the constant against a numerical integral and 1.31; 20 replications at $p = 10^{-3}$ and $10^{-4}$ against the law | 10⁻¹⁰ relative; rounding; 99.9 % interval, half-width at most 1.5 % and 3 % |
 | `test_aimd_refuses` | loss rates outside $(0, 1)$ and no losses return NaN | exact |
+| `test_series_parallel` | 200 random systems of 1 to 10 components against the sum over all $2^n$ states | 10⁻¹² |
+| `test_k_of_n` | the same for every $k$; $k = n$ and $k = 1$ against series and parallel; 2 of 3 with $p = 0.9$ | 10⁻¹²; 10⁻¹⁴ relative |
+| `test_reliability_monte_carlo` | eight systems, 10⁶ trials each: the working fraction against the sum over the states | 99.9 % interval, half-width at most 0.002 |
+| `test_mean_lifetime` | four systems of exponential components: the integral of the reliability over time against $\sum_{j=k}^{n} 1/j$ | 10⁻⁹ relative |
+| `test_reliability_refuses` | probabilities outside $[0, 1]$, no components, impossible $k$, no trials | exact |
 
 ## Public functions that state no law
 

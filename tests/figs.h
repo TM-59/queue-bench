@@ -15,5 +15,6 @@ int figs_erlang(void);
 int figs_lru(void);
 int figs_sched(void);
 int figs_aimd(void);
+int figs_reliability(void);
 
 #endif

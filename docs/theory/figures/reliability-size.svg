@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472" font-family="sans-serif" font-size="12">
+<rect width="720" height="472" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Reliability against the number of components</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">0.2</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">0.4</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">6</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">0.6</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">8</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">0.8</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">10</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">1</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">number of components</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">probability that the system works</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="133.0,76.0 196.0,104.8 259.0,130.7 322.0,154.0 385.0,175.0 448.0,193.9 511.0,210.9 574.0,226.3 637.0,240.0 700.0,252.4 "/>
+<circle cx="133.0" cy="76.0" r="3.5" fill="#d62728"/>
+<circle cx="196.0" cy="105.2" r="3.5" fill="#d62728"/>
+<circle cx="259.0" cy="131.3" r="3.5" fill="#d62728"/>
+<circle cx="322.0" cy="153.5" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="174.5" r="3.5" fill="#d62728"/>
+<circle cx="448.0" cy="193.3" r="3.5" fill="#d62728"/>
+<circle cx="511.0" cy="211.5" r="3.5" fill="#d62728"/>
+<circle cx="574.0" cy="225.5" r="3.5" fill="#d62728"/>
+<circle cx="637.0" cy="239.7" r="3.5" fill="#d62728"/>
+<circle cx="700.0" cy="252.5" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="133.0,204.0 196.0,124.0 259.0,84.0 322.0,64.0 385.0,54.0 448.0,49.0 511.0,46.5 574.0,45.2 637.0,44.6 700.0,44.3 "/>
+<circle cx="133.0" cy="203.5" r="3.5" fill="#1f77b4"/>
+<circle cx="196.0" cy="123.6" r="3.5" fill="#1f77b4"/>
+<circle cx="259.0" cy="83.9" r="3.5" fill="#1f77b4"/>
+<circle cx="322.0" cy="64.2" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="53.9" r="3.5" fill="#1f77b4"/>
+<circle cx="448.0" cy="48.9" r="3.5" fill="#1f77b4"/>
+<circle cx="511.0" cy="46.5" r="3.5" fill="#1f77b4"/>
+<circle cx="574.0" cy="45.2" r="3.5" fill="#1f77b4"/>
+<circle cx="637.0" cy="44.6" r="3.5" fill="#1f77b4"/>
+<circle cx="700.0" cy="44.3" r="3.5" fill="#1f77b4"/>
+</g>
+<rect x="70" y="420" width="630" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#d62728" stroke-width="2"/><text x="98" y="437" fill="#222">series, p = 0.9</text>
+<circle cx="399" cy="433" r="4" fill="#d62728"/><text x="413" y="437" fill="#222">series, simulated</text>
+<line x1="76" y1="451" x2="92" y2="451" stroke="#1f77b4" stroke-width="2"/><text x="98" y="455" fill="#222">parallel, p = 0.5</text>
+<circle cx="399" cy="451" r="4" fill="#1f77b4"/><text x="413" y="455" fill="#222">parallel, simulated</text>
+</svg>

@@ -89,3 +89,17 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | aimd-throughput.svg | p = 0.01 | periodic losses 12.226 segments per round trip (law 12.247), random losses 13.098 (law 13.098) |
 | aimd-throughput.svg | p = 0.0316 | periodic losses 6.891 segments per round trip (law 6.887), random losses 7.319 (law 7.366) |
 | aimd-throughput.svg | p = 0.1 | periodic losses 3.805 segments per round trip (law 3.873), random losses 4.039 (law 4.142) |
+| reliability-size.svg | 1 components | series with p = 0.9: 0.90000, simulated 0.90015; parallel with p = 0.5: 0.50000, simulated 0.50143 |
+| reliability-size.svg | 2 components | series with p = 0.9: 0.81000, simulated 0.80862; parallel with p = 0.5: 0.75000, simulated 0.75114 |
+| reliability-size.svg | 3 components | series with p = 0.9: 0.72900, simulated 0.72722; parallel with p = 0.5: 0.87500, simulated 0.87540 |
+| reliability-size.svg | 4 components | series with p = 0.9: 0.65610, simulated 0.65778; parallel with p = 0.5: 0.93750, simulated 0.93695 |
+| reliability-size.svg | 5 components | series with p = 0.9: 0.59049, simulated 0.59224; parallel with p = 0.5: 0.96875, simulated 0.96919 |
+| reliability-size.svg | 6 components | series with p = 0.9: 0.53144, simulated 0.53342; parallel with p = 0.5: 0.98438, simulated 0.98483 |
+| reliability-size.svg | 7 components | series with p = 0.9: 0.47830, simulated 0.47652; parallel with p = 0.5: 0.99219, simulated 0.99220 |
+| reliability-size.svg | 8 components | series with p = 0.9: 0.43047, simulated 0.43288; parallel with p = 0.5: 0.99609, simulated 0.99624 |
+| reliability-size.svg | 9 components | series with p = 0.9: 0.38742, simulated 0.38835; parallel with p = 0.5: 0.99805, simulated 0.99812 |
+| reliability-size.svg | 10 components | series with p = 0.9: 0.34868, simulated 0.34841; parallel with p = 0.5: 0.99902, simulated 0.99901 |
+| reliability-time.svg | three in parallel | mean lifetime 1.8333; still working at t = ln 2 with probability 0.8750 |
+| reliability-time.svg | one component | mean lifetime 1.0000; still working at t = ln 2 with probability 0.5000 |
+| reliability-time.svg | two of three | mean lifetime 0.8333; still working at t = ln 2 with probability 0.5000 |
+| reliability-time.svg | three in series | mean lifetime 0.3333; still working at t = ln 2 with probability 0.1250 |
