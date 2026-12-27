@@ -1,5 +1,6 @@
 /* The M/M/1 queue: closed forms and an event-by-event simulation. */
 #include "queue.h"
+#include "rng.h"
 
 #include <math.h>
 #include <stdlib.h>
@@ -21,43 +22,6 @@ int mm1_theory(double lambda, double mu, MM1Theory *out)
     out->W = 1 / (mu - lambda);
     out->Wq = rho / (mu - lambda);
     return 0;
-}
-
-/* xoshiro256** (Blackman and Vigna), its state filled by splitmix64. */
-typedef struct {
-    uint64_t s[4];
-} Rng;
-
-static uint64_t splitmix64(uint64_t *x)
-{
-    uint64_t z = (*x += 0x9e3779b97f4a7c15u);
-    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9u;
-    z = (z ^ (z >> 27)) * 0x94d049bb133111ebu;
-    return z ^ (z >> 31);
-}
-
-static uint64_t rotl(uint64_t x, int k)
-{
-    return (x << k) | (x >> (64 - k));
-}
-
-static uint64_t next(Rng *r)
-{
-    uint64_t *s = r->s, result = rotl(s[1] * 5, 7) * 9, t = s[1] << 17;
-    s[2] ^= s[0];
-    s[3] ^= s[1];
-    s[1] ^= s[2];
-    s[0] ^= s[3];
-    s[2] ^= t;
-    s[3] = rotl(s[3], 45);
-    return result;
-}
-
-/* An exponential time with the given rate, from u = (top 53 bits + 0.5) / 2^53 in (0, 1). */
-static double exponential(Rng *r, double rate)
-{
-    double u = ((double)(next(r) >> 11) + 0.5) * 0x1.0p-53;
-    return -log(u) / rate;
 }
 
 /* The departure times still to come, in order, in a ring buffer that grows when full. */
@@ -113,12 +77,10 @@ int mm1_simulate(double lambda, double mu, double warmup, double window, uint64_
         return -1;
     }
     Rng rng;
-    for (int i = 0; i < 4; i++) {
-        rng.s[i] = splitmix64(&seed);
-    }
+    rng_seed(&rng, seed);
     const double lo = warmup, hi = warmup + window;
     Ring q = {NULL, 0, 0, 0};
-    double now = 0, last = 0, arrival = exponential(&rng, lambda);
+    double now = 0, last = 0, arrival = rng_exponential(&rng, lambda);
     double area = 0, areaq = 0, busy = 0, count = 0, sum_w = 0, sum_wq = 0;
     for (;;) {
         double departure = q.count ? q.t[q.head] : INFINITY;
@@ -133,7 +95,7 @@ int mm1_simulate(double lambda, double mu, double warmup, double window, uint64_
             /* Lindley's recursion: service starts when the customer arrives or the previous one
              * leaves, whichever is later. */
             double start = now > last ? now : last;
-            last = start + exponential(&rng, mu);
+            last = start + rng_exponential(&rng, mu);
             if (push(&q, last) != 0) {
                 free(q.t);
                 return -1;
@@ -143,7 +105,7 @@ int mm1_simulate(double lambda, double mu, double warmup, double window, uint64_
                 sum_w += last - now;
                 sum_wq += start - now;
             }
-            arrival = now + exponential(&rng, lambda);
+            arrival = now + rng_exponential(&rng, lambda);
         } else {
             q.head = (q.head + 1) % q.cap;
             q.count--;

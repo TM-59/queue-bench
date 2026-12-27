@@ -57,3 +57,6 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | Function | What it is |
 |---|---|
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
+| `src/rng.c#rng_seed` | fills the state of the random number generator from a seed |
+| `src/rng.c#rng_uniform` | the next uniform number in (0, 1) |
+| `src/rng.c#rng_exponential` | the next exponential time |

@@ -3,43 +3,16 @@
  * of docs/theory/README.md are written out here, independently of src/queue.c. */
 #include "../src/queue.h"
 #include "check.h"
+#include "helpers.h"
 
 #include <math.h>
 
-enum { R = 20, LOADS = 3 };
+enum { LOADS = 3 };
 
 /* Settings fixed in docs/theory/README.md before the model was written. */
 static const uint64_t SEED = 20261226;
 static const double WARMUP = 1e4, WINDOW = 5e5;
-static const double T999 = 3.883; /* Student's t, 0.9995 quantile, 19 degrees of freedom */
 static const double loads[LOADS] = {0.5, 0.8, 0.9};
-
-typedef struct {
-    double mean, half; /* the 99.9 % interval is mean +- half */
-} Interval;
-
-static Interval interval(const double *x, int n)
-{
-    double sum = 0, ss = 0;
-    for (int i = 0; i < n; i++) {
-        sum += x[i];
-    }
-    double mean = sum / n;
-    for (int i = 0; i < n; i++) {
-        ss += (x[i] - mean) * (x[i] - mean);
-    }
-    Interval iv = {mean, T999 * sqrt(ss / (n - 1)) / sqrt(n)};
-    return iv;
-}
-
-/* want inside the interval, and the interval no wider than bound on each side. A NaN fails both. */
-static void check_interval(const char *what, Interval iv, double want, double bound)
-{
-    printf("  %-30s %12.6f +- %.6f vs %12.6f  (half-width bound %.4f)\n", what, iv.mean, iv.half,
-           want, bound);
-    CHECK(fabs(iv.mean - want) <= iv.half);
-    CHECK(iv.half <= bound);
-}
 
 static void fill_nan(MM1Run *r)
 {
