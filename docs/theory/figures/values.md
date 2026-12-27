@@ -41,3 +41,28 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | wait-tail.svg | c = 5, rho = 0.8, t = 0.000 | P(wait > t) = 0.55411, simulated 0.55372 |
 | wait-tail.svg | c = 5, rho = 0.8, t = 1.850 | P(wait > t) = 0.08713, simulated 0.08605 |
 | wait-tail.svg | c = 5, rho = 0.8, t = 3.700 | P(wait > t) = 0.01370, simulated 0.01371 |
+| lru-small.svg | 8 items, alpha = 0.0, capacity 1 | exact 0.12500, simulated 0.12505 |
+| lru-small.svg | 8 items, alpha = 0.0, capacity 4 | exact 0.50000, simulated 0.49998 |
+| lru-small.svg | 8 items, alpha = 0.0, capacity 7 | exact 0.87500, simulated 0.87506 |
+| lru-small.svg | 8 items, alpha = 0.8, capacity 1 | exact 0.17442, simulated 0.17432 |
+| lru-small.svg | 8 items, alpha = 0.8, capacity 4 | exact 0.60904, simulated 0.60890 |
+| lru-small.svg | 8 items, alpha = 0.8, capacity 7 | exact 0.92040, simulated 0.92050 |
+| lru-small.svg | 8 items, alpha = 1.2, capacity 1 | exact 0.24761, simulated 0.24768 |
+| lru-small.svg | 8 items, alpha = 1.2, capacity 4 | exact 0.71796, simulated 0.71799 |
+| lru-small.svg | 8 items, alpha = 1.2, capacity 7 | exact 0.94932, simulated 0.94946 |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 1 | approximation 0.00307, simulated 0.00311 (+1.13 %) |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 3 | approximation 0.00904, simulated 0.00916 (+1.37 %) |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 10 | approximation 0.02824, simulated 0.02851 (+0.95 %) |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 30 | approximation 0.07157, simulated 0.07175 (+0.26 %) |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 100 | approximation 0.15662, simulated 0.15673 (+0.07 %) |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 300 | approximation 0.26656, simulated 0.26670 (+0.05 %) |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 1000 | approximation 0.43666, simulated 0.43692 (+0.06 %) |
+| lru-che.svg | 10000 items, alpha = 0.8, capacity 3000 | approximation 0.65890, simulated 0.65895 (+0.01 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 1 | approximation 0.05685, simulated 0.06017 (+5.83 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 3 | approximation 0.15223, simulated 0.15686 (+3.04 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 10 | approximation 0.34334, simulated 0.34356 (+0.06 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 30 | approximation 0.50891, simulated 0.50915 (+0.05 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 100 | approximation 0.65634, simulated 0.65666 (+0.05 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 300 | approximation 0.76495, simulated 0.76528 (+0.04 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 1000 | approximation 0.86143, simulated 0.86180 (+0.04 %) |
+| lru-che.svg | 10000 items, alpha = 1.2, capacity 3000 | approximation 0.93399, simulated 0.93426 (+0.03 %) |

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472" font-family="sans-serif" font-size="12">
+<rect width="720" height="472" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Hit rate of an LRU cache for 10000 items</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">0.25</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">0.5</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">3</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">0.75</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">1</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">log10 of the capacity (items)</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">hit rate</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,363.0 70.0,363.0 70.0,363.0 117.4,362.1 117.4,362.1 117.4,362.1 117.4,362.1 145.1,361.1 145.1,361.1 164.8,360.2 164.8,360.2 180.1,359.3 192.6,358.4 203.1,357.5 212.2,356.6 220.3,355.8 227.5,355.0 240.0,353.3 245.4,352.6 259.6,350.3 267.7,348.8 278.2,346.8 287.4,344.8 297.9,342.3 307.1,339.9 317.0,337.2 327.3,334.2 336.2,331.4 346.6,328.0 356.6,324.6 366.2,321.1 376.3,317.3 386.4,313.3 395.7,309.5 406.0,305.1 415.9,300.8 425.6,296.3 435.4,291.5 445.5,286.5 455.2,281.4 465.0,276.0 475.0,270.3 484.8,264.5 494.7,258.3 504.6,251.8 514.5,245.1 524.4,238.0 534.2,230.7 544.1,223.0 554.0,214.9 563.8,206.5 573.7,197.7 583.6,188.5 593.5,178.8 603.4,168.6 613.2,158.0 623.1,146.9 633.0,135.3 642.9,123.2 652.8,110.5 "/>
+<circle cx="70.0" cy="363.0" r="3.5" fill="#1f77b4"/>
+<circle cx="145.1" cy="361.1" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="354.9" r="3.5" fill="#1f77b4"/>
+<circle cx="302.6" cy="341.0" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="313.8" r="3.5" fill="#1f77b4"/>
+<circle cx="460.1" cy="278.7" r="3.5" fill="#1f77b4"/>
+<circle cx="542.5" cy="224.2" r="3.5" fill="#1f77b4"/>
+<circle cx="617.6" cy="153.1" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,345.8 70.0,345.8 70.0,345.8 117.4,329.6 117.4,329.6 117.4,329.6 117.4,329.6 145.1,315.3 145.1,315.3 164.8,302.7 164.8,302.7 180.1,291.7 192.6,282.1 203.1,273.7 212.2,266.3 220.3,259.8 227.5,254.1 240.0,244.5 245.4,240.4 259.6,230.1 267.7,224.4 278.2,217.2 287.4,211.1 297.9,204.2 307.1,198.3 317.0,192.2 327.3,185.9 336.2,180.7 346.6,174.7 356.6,169.1 366.2,163.8 376.3,158.5 386.4,153.3 395.7,148.6 406.0,143.5 415.9,138.8 425.6,134.3 435.4,129.9 445.5,125.5 455.2,121.3 465.0,117.2 475.0,113.1 484.8,109.3 494.7,105.5 504.6,101.7 514.5,98.1 524.4,94.6 534.2,91.2 544.1,87.8 554.0,84.5 563.8,81.3 573.7,78.2 583.6,75.2 593.5,72.2 603.4,69.2 613.2,66.4 623.1,63.6 633.0,60.8 642.9,58.1 652.8,55.5 "/>
+<circle cx="70.0" cy="344.7" r="3.5" fill="#d62728"/>
+<circle cx="145.1" cy="313.8" r="3.5" fill="#d62728"/>
+<circle cx="227.5" cy="254.1" r="3.5" fill="#d62728"/>
+<circle cx="302.6" cy="201.1" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="153.9" r="3.5" fill="#d62728"/>
+<circle cx="460.1" cy="119.1" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="88.2" r="3.5" fill="#d62728"/>
+<circle cx="617.6" cy="65.0" r="3.5" fill="#d62728"/>
+</g>
+<rect x="70" y="420" width="630" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#1f77b4" stroke-width="2"/><text x="98" y="437" fill="#222">Che approximation, exponent 0.8</text>
+<circle cx="399" cy="433" r="4" fill="#1f77b4"/><text x="413" y="437" fill="#222">simulated, exponent 0.8</text>
+<line x1="76" y1="451" x2="92" y2="451" stroke="#d62728" stroke-width="2"/><text x="98" y="455" fill="#222">Che approximation, exponent 1.2</text>
+<circle cx="399" cy="451" r="4" fill="#d62728"/><text x="413" y="455" fill="#222">simulated, exponent 1.2</text>
+</svg>

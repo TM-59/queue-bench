@@ -12,6 +12,7 @@ Why the models are correct, from the repository alone: every law and formula the
 
 1. [The M/M/1 queue and Little's law](01-mm1-little.md) — the mean time in system and the mean number in system of a single-server queue, and the law that ties them together
 2. [The M/M/c queue and the Erlang C formula](02-mmc-erlang.md) — the probability that a customer has to wait for one of several servers, and how long the wait then is
+3. [Hit rates of an LRU cache](03-lru-che.md) — the exact hit rate for a few items, and the Che approximation for many
 
 ## How the pieces depend on each other
 
@@ -21,6 +22,7 @@ flowchart TD
     S01 --> S03["S03 Erlang C: the probability of waiting for one of c servers"]
     S02 --> S03
     S03 --> S04["S04 the wait of those who wait is exponential, rate c mu - lambda"]
+    S05["S05 LRU under independent requests: exact hit rate as a sum over the contents"] --> S06["S06 Che approximation: one characteristic time for all items"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -31,6 +33,8 @@ flowchart TD
 | S02 | Little's law: in any queueing system in the steady state, the mean number in the system equals the arrival rate times the mean time spent in it, $L = \lambda W$; applied to the waiting line it gives $L_q = \lambda W_q$, and applied to the server alone it gives a busy fraction of $\lambda / \mu = \rho$ | [1](01-mm1-little.md) | `figures/little.svg` | `src/queue.c#mm1_simulate` | `tests/test_queue.c#test_little_law`, `tests/test_queue.c#test_rejects_bad_input` |
 | S03 | In an M/M/c queue with $a = \lambda / \mu$ and $\rho = a / c < 1$ a customer waits with probability $C(c, a) = \frac{a^c / c!}{(1 - \rho) \sum_{n < c} a^n / n! + a^c / c!}$; the mean wait is $C / (c\mu - \lambda)$ | [2](02-mmc-erlang.md) | `figures/erlang-c.svg` | `src/erlang.c#erlang_c`, `src/erlang.c#mmc_theory`, `src/erlang.c#mmc_simulate` | `tests/test_erlang.c#test_erlang_c`, `tests/test_erlang.c#test_mmc_theory`, `tests/test_erlang.c#test_mmc_simulation` |
 | S04 | The wait exceeds $t$ with probability $C(c, a)\, e^{-(c\mu - \lambda) t}$ | [2](02-mmc-erlang.md) | `figures/wait-tail.svg` | `src/erlang.c#mmc_wait_tail`, `src/erlang.c#mmc_simulate` | `tests/test_erlang.c#test_wait_tail`, `tests/test_erlang.c#test_mmc_simulation` |
+| S05 | Under independent requests an LRU cache holds $i_1, \dots, i_C$ in this order of last use with probability $\prod_k q_{i_k} / (1 - q_{i_1} - \dots - q_{i_{k-1}})$, and the hit rate is the mean of $q_{i_1} + \dots + q_{i_C}$ | [3](03-lru-che.md) | `figures/lru-small.svg` | `src/lru.c#lru_simulate`, `src/lru.c#zipf_popularity` | `tests/test_lru.c#test_lru_exact`, `tests/test_lru.c#test_zipf_popularity` |
+| S06 | With $t_C$ from $\sum (1 - e^{-q_i t_C}) = C$ the hit rate is close to $\sum q_i (1 - e^{-q_i t_C})$ | [3](03-lru-che.md) | `figures/lru-che.svg` | `src/lru.c#che_time`, `src/lru.c#che_hit_rate`, `src/lru.c#lru_simulate` | `tests/test_lru.c#test_che_time`, `tests/test_lru.c#test_che_hit_rate` |
 
 ## Simulation runs and confidence intervals
 
@@ -60,6 +64,11 @@ Every simulation starts from outputs filled with NaN, a value that is not a numb
 | `test_mmc_simulation` | $(c, \rho) = (1, 0.8), (2, 0.7), (5, 0.8), (10, 0.9)$, 20 replications of 500000 customers after 50000 discarded ones, seeds `20261227 + i`: the fraction that waits, the mean wait and the fraction that waits longer than $1 / (c\mu - \lambda)$ | theory inside the 99.9 % interval; $h \le$ 3 %, 8 %, 8 % of theory |
 | `test_wait_tail` | the four queues: the tail at four times against the formula; its integral against $W_q$ | 10⁻¹², 10⁻⁹ relative |
 | `test_erlang_refuses` | loads at or above capacity, no servers, negative times and counts, no place for the result | exact |
+| `test_zipf_popularity` | 10000 popularities of exponent 0.8: their sum against 1, their ratios against the power law | 10⁻¹² relative |
+| `test_lru_exact` | six caches of 2 to 8 items, 20 replications of 600000 requests after 100000 discarded ones, seeds `20261227 + i`: the hit rate against the sum over all contents | exact value inside the 99.9 % interval; $h \le$ 0.5 % |
+| `test_che_time` | 10000 items, exponents 0, 0.6, 1.2, capacities 1, 100, 1000, 9000: the equation of $t_C$, the sum of the hit rate, and $C / n$ for equal popularities | 10⁻⁹ relative |
+| `test_che_hit_rate` | 10000 items, exponents 0.8 and 1.2, capacities 100, 300, 1000, 3000: the mean hit rate of 20 replications against the approximation | 2 %; $h \le$ 0.5 % of the mean |
+| `test_lru_refuses` | capacities that are not between 1 and $n - 1$, popularities that are not positive, bad counts and exponents | exact |
 
 ## Public functions that state no law
 
