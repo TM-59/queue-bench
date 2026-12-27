@@ -66,3 +66,40 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | lru-che.svg | 10000 items, alpha = 1.2, capacity 300 | approximation 0.76495, simulated 0.76528 (+0.04 %) |
 | lru-che.svg | 10000 items, alpha = 1.2, capacity 1000 | approximation 0.86143, simulated 0.86180 (+0.04 %) |
 | lru-che.svg | 10000 items, alpha = 1.2, capacity 3000 | approximation 0.93399, simulated 0.93426 (+0.03 %) |
+| sched-batch.svg | 5 jobs ready together | mean wait 1.987 first come first served (expected 2.000), 1.048 shortest job first (expected 1.000), 2.097 round robin |
+| sched-batch.svg | 10 jobs ready together | mean wait 4.604 first come first served (expected 4.500), 2.300 shortest job first (expected 2.250), 4.601 round robin |
+| sched-batch.svg | 20 jobs ready together | mean wait 9.663 first come first served (expected 9.500), 4.869 shortest job first (expected 4.750), 9.739 round robin |
+| sched-batch.svg | 30 jobs ready together | mean wait 14.718 first come first served (expected 14.500), 7.296 shortest job first (expected 7.250), 14.593 round robin |
+| sched-batch.svg | 40 jobs ready together | mean wait 19.493 first come first served (expected 19.500), 9.707 shortest job first (expected 9.750), 19.407 round robin |
+| sched-batch.svg | 50 jobs ready together | mean wait 24.312 first come first served (expected 24.500), 12.066 shortest job first (expected 12.250), 24.132 round robin |
+| sched-load.svg | load 0.1, 2000 jobs | mean wait 0.111 first come first served, 0.105 shortest job first, 0.054 shortest remaining time, 0.111 round robin; M/M/1 0.111 |
+| sched-load.svg | load 0.2, 2000 jobs | mean wait 0.247 first come first served, 0.220 shortest job first, 0.117 shortest remaining time, 0.247 round robin; M/M/1 0.250 |
+| sched-load.svg | load 0.3, 2000 jobs | mean wait 0.429 first come first served, 0.359 shortest job first, 0.198 shortest remaining time, 0.431 round robin; M/M/1 0.429 |
+| sched-load.svg | load 0.4, 2000 jobs | mean wait 0.668 first come first served, 0.518 shortest job first, 0.295 shortest remaining time, 0.664 round robin; M/M/1 0.667 |
+| sched-load.svg | load 0.5, 2000 jobs | mean wait 0.982 first come first served, 0.706 shortest job first, 0.418 shortest remaining time, 0.978 round robin; M/M/1 1.000 |
+| sched-load.svg | load 0.6, 2000 jobs | mean wait 1.470 first come first served, 0.952 shortest job first, 0.600 shortest remaining time, 1.483 round robin; M/M/1 1.500 |
+| sched-load.svg | load 0.7, 2000 jobs | mean wait 2.356 first come first served, 1.318 shortest job first, 0.879 shortest remaining time, 2.352 round robin; M/M/1 2.333 |
+| sched-load.svg | load 0.8, 2000 jobs | mean wait 4.106 first come first served, 1.913 shortest job first, 1.378 shortest remaining time, 4.101 round robin; M/M/1 4.000 |
+| sched-load.svg | load 0.9, 2000 jobs | mean wait 8.277 first come first served, 3.025 shortest job first, 2.399 shortest remaining time, 8.281 round robin; M/M/1 9.000 |
+| aimd-window.svg | p = 0.001, periodic losses | window between 25.82 and 51.65 segments; W / 2 = 25.82, W = 51.64 |
+| aimd-throughput.svg | p = 0.0001 | periodic losses 122.472 segments per round trip (law 122.474), random losses 130.361 (law 130.983) |
+| aimd-throughput.svg | p = 0.000316 | periodic losses 68.866 segments per round trip (law 68.872), random losses 73.406 (law 73.657) |
+| aimd-throughput.svg | p = 0.001 | periodic losses 38.723 segments per round trip (law 38.730), random losses 41.374 (law 41.421) |
+| aimd-throughput.svg | p = 0.00316 | periodic losses 21.760 segments per round trip (law 21.779), random losses 23.232 (law 23.292) |
+| aimd-throughput.svg | p = 0.01 | periodic losses 12.226 segments per round trip (law 12.247), random losses 13.098 (law 13.098) |
+| aimd-throughput.svg | p = 0.0316 | periodic losses 6.891 segments per round trip (law 6.887), random losses 7.319 (law 7.366) |
+| aimd-throughput.svg | p = 0.1 | periodic losses 3.805 segments per round trip (law 3.873), random losses 4.039 (law 4.142) |
+| reliability-size.svg | 1 components | series with p = 0.9: 0.90000, simulated 0.90015; parallel with p = 0.5: 0.50000, simulated 0.50143 |
+| reliability-size.svg | 2 components | series with p = 0.9: 0.81000, simulated 0.80862; parallel with p = 0.5: 0.75000, simulated 0.75114 |
+| reliability-size.svg | 3 components | series with p = 0.9: 0.72900, simulated 0.72722; parallel with p = 0.5: 0.87500, simulated 0.87540 |
+| reliability-size.svg | 4 components | series with p = 0.9: 0.65610, simulated 0.65778; parallel with p = 0.5: 0.93750, simulated 0.93695 |
+| reliability-size.svg | 5 components | series with p = 0.9: 0.59049, simulated 0.59224; parallel with p = 0.5: 0.96875, simulated 0.96919 |
+| reliability-size.svg | 6 components | series with p = 0.9: 0.53144, simulated 0.53342; parallel with p = 0.5: 0.98438, simulated 0.98483 |
+| reliability-size.svg | 7 components | series with p = 0.9: 0.47830, simulated 0.47652; parallel with p = 0.5: 0.99219, simulated 0.99220 |
+| reliability-size.svg | 8 components | series with p = 0.9: 0.43047, simulated 0.43288; parallel with p = 0.5: 0.99609, simulated 0.99624 |
+| reliability-size.svg | 9 components | series with p = 0.9: 0.38742, simulated 0.38835; parallel with p = 0.5: 0.99805, simulated 0.99812 |
+| reliability-size.svg | 10 components | series with p = 0.9: 0.34868, simulated 0.34841; parallel with p = 0.5: 0.99902, simulated 0.99901 |
+| reliability-time.svg | three in parallel | mean lifetime 1.8333; still working at t = ln 2 with probability 0.8750 |
+| reliability-time.svg | one component | mean lifetime 1.0000; still working at t = ln 2 with probability 0.5000 |
+| reliability-time.svg | two of three | mean lifetime 0.8333; still working at t = ln 2 with probability 0.5000 |
+| reliability-time.svg | three in series | mean lifetime 0.3333; still working at t = ln 2 with probability 0.1250 |

@@ -37,6 +37,24 @@ A cache that throws out the least recently used item serves a fraction of the re
 
 ![Hit rate against the capacity](docs/theory/figures/lru-che.svg)
 
+### CPU scheduling
+
+The order in which jobs get the processor does not change the work but changes the wait. `sched_run` simulates first come first served, shortest job first, shortest remaining time first and round robin ([src/sched.c](src/sched.c), theory in [docs/theory/04-scheduling.md](docs/theory/04-scheduling.md)). For jobs that are ready together shortest job first is the best of all orders, checked against exhaustive search, and halves the mean wait of 50 jobs from 24.6 to 12.3 mean processor times, below first come first served and round robin on 1000 of 1000 random workloads. When jobs arrive over time the shortest remaining time is the best.
+
+![Mean wait of four policies against the load](docs/theory/figures/sched-load.svg)
+
+### TCP congestion control
+
+A TCP sender adds one segment per round trip to its window and halves it at every loss. Its throughput then falls with the square root of the loss rate $p$: $1.22\, \mathrm{MSS} / (\mathrm{RTT} \sqrt p)$ when losses come at regular distances and $1.31\, \mathrm{MSS} / (\mathrm{RTT} \sqrt p)$ when they are random. `aimd_simulate` plays the window segment by segment ([src/aimd.c](src/aimd.c), theory in [docs/theory/05-aimd.md](docs/theory/05-aimd.md)) and is within 0.018 % of the first law at $p = 10^{-3}$ and below; the second lies inside the 99.9 % intervals of 20 replications.
+
+![Throughput times the square root of the loss rate](docs/theory/figures/aimd-throughput.svg)
+
+### Series and parallel reliability
+
+A system that needs all of its independent components works with the product of their probabilities; one that needs a single component fails only with the product of the failure probabilities. Ten components of 0.9 in series work with 0.35, ten of 0.5 in parallel with 0.999. `reliability_k_of_n` covers everything in between ([src/reliability.c](src/reliability.c), theory in [docs/theory/06-reliability.md](docs/theory/06-reliability.md)); it agrees with the sum over all states, and a million simulated trials lie inside the 99.9 % interval for eight systems.
+
+![Reliability over time](docs/theory/figures/reliability-time.svg)
+
 ## Running
 
 ```sh
@@ -51,7 +69,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Computer and systems engineering: CPU scheduling policies, TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
+Computer and systems engineering: Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
 
 ## License
 
