@@ -25,11 +25,23 @@ What `make test` compares with theory (measured on the current code, μ = 1, 20 
 | Closed forms ρ, L, Lq, W, Wq | `mm1_theory` for four rate pairs | written out in the test | 10⁻¹² relative |
 | Bad input | 17 of 17 refused, 2 of 2 good calls solved | refused | exact |
 
+### The M/M/c queue and the Erlang C formula
+
+One line for several servers: a customer finds all $c$ servers busy with the probability of the Erlang C formula, and those who have to wait then wait an exponential time of mean $1 / (c\mu - \lambda)$. `erlang_c` evaluates the formula without factorials, for any number of servers, and `mmc_simulate` measures the same quantities customer by customer ([src/erlang.c](src/erlang.c), theory in [docs/theory/02-mmc-erlang.md](docs/theory/02-mmc-erlang.md)). Over 20 replications the simulated fraction of customers that wait is 0.5537 ± 0.0027 with 5 servers at 80 % load (formula 0.5541) and 0.6685 ± 0.0044 with 10 servers at 90 % (formula 0.6687).
+
+![Probability of waiting against the load per server](docs/theory/figures/erlang-c.svg)
+
+### Hit rates of an LRU cache
+
+A cache that throws out the least recently used item serves a fraction of the requests that depends on how unequal the popularities are. For a few items the hit rate is an exact sum over the contents of the cache; for many the Che approximation needs one characteristic time, the root of $\sum (1 - e^{-q_i t}) = C$. `lru_simulate` plays the requests through a real LRU list ([src/lru.c](src/lru.c), theory in [docs/theory/03-lru-che.md](docs/theory/03-lru-che.md)): its hit rates have the exact values of six small caches inside their 99.9 % intervals, and for 10000 items with Zipf popularity they are within 0.07 % of the approximation for capacities from 100 to 3000 (tolerance 2 %).
+
+![Hit rate against the capacity](docs/theory/figures/lru-che.svg)
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (under a second)
+make test          # the models against theory (a few seconds)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -39,7 +51,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Computer and systems engineering: M/M/c queue and the Erlang C formula, Cache hit rates under LRU, CPU scheduling policies, TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
+Computer and systems engineering: CPU scheduling policies, TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
 
 ## License
 
