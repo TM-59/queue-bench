@@ -1,41 +1,29 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every average is computed by src/queue.c with the settings of docs/theory/README.md; nothing is
- * drawn by hand. */
+ * The figures of docs/theory/01-mm1-little.md are here, those of the other pages in
+ * tests/figs_<model>.c. Every average is computed by the models of src/ with the settings of
+ * docs/theory/README.md; nothing is drawn by hand. */
 #include "../src/queue.h"
 #include "../src/svg.h"
+#include "figs.h"
+#include "helpers.h"
 
 #include <math.h>
 #include <stdio.h>
 
-enum { R = 20, NRHO = 9, NLINE = 87 };
+enum { NRHO = 9, NLINE = 87 };
 
 static const uint64_t SEED = 20261226;
 static const double WARMUP = 1e4, WINDOW = 5e5;
-static const double T999 = 3.883;
 
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
     return buf;
-}
-
-/* Mean and 99.9 % half-width of n values. */
-static void interval(const double *x, int n, double *mean, double *half)
-{
-    double sum = 0, ss = 0;
-    for (int i = 0; i < n; i++) {
-        sum += x[i];
-    }
-    *mean = sum / n;
-    for (int i = 0; i < n; i++) {
-        ss += (x[i] - *mean) * (x[i] - *mean);
-    }
-    *half = T999 * sqrt(ss / (n - 1)) / sqrt(n);
 }
 
 static int replicate(double rho, MM1Run runs[R])
@@ -54,6 +42,7 @@ static int mean_time(void)
     static MM1Run runs[R];
     double rho[NRHO], w[NRHO], lo[NRHO], hi[NRHO], lx[NLINE], ly[NLINE];
     for (int k = 0; k < NRHO; k++) {
+        Interval iv;
         double x[R], n[R], mean, half, lmean, lhalf;
         rho[k] = 0.1 * (k + 1);
         if (replicate(rho[k], runs) != 0) {
@@ -63,8 +52,12 @@ static int mean_time(void)
             x[i] = runs[i].W;
             n[i] = runs[i].L;
         }
-        interval(x, R, &mean, &half);
-        interval(n, R, &lmean, &lhalf);
+        iv = interval(x, R);
+        mean = iv.mean;
+        half = iv.half;
+        iv = interval(n, R);
+        lmean = iv.mean;
+        lhalf = iv.half;
         w[k] = mean;
         lo[k] = mean - half;
         hi[k] = mean + half;
@@ -83,7 +76,7 @@ static int mean_time(void)
                    {"mm1_simulate, mean of 20 runs", rho, w, NRHO, "#d62728", SVG_DOTS}};
     Chart ch = {"Mean time in system of an M/M/1 queue", "load rho = lambda / mu",
                 "mean time in system W (mean service times)", 0, 1, 0, 16, NULL, 0, 4};
-    return svg_plot(path("mean-time.svg"), &ch, s, 4);
+    return svg_plot(fig_path("mean-time.svg"), &ch, s, 4);
 }
 
 /* S02: the time-average number in system against lambda W, replication by replication. */
@@ -98,6 +91,7 @@ static int little(void)
     double line[2] = {0, 14};
     Series s[4] = {{"L = lambda W", line, line, 2, "#1f77b4", SVG_LINE}};
     for (int l = 0; l < 3; l++) {
+        Interval iv;
         double d[R], b[R], mean, half, bmean, bhalf, worst = 0;
         if (replicate(loads[l], runs) != 0) {
             return -1;
@@ -110,8 +104,12 @@ static int little(void)
             double rel = fabs(d[i]) / runs[i].L;
             worst = rel <= worst ? worst : rel;
         }
-        interval(d, R, &mean, &half);
-        interval(b, R, &bmean, &bhalf);
+        iv = interval(d, R);
+        mean = iv.mean;
+        half = iv.half;
+        iv = interval(b, R);
+        bmean = iv.mean;
+        bhalf = iv.half;
         fprintf(values,
                 "| little.svg | rho = %.1f, mu = 1, 20 replications | L - lambda W = %.7f +- %.7f, "
                 "largest abs(L - lambda W) / L in one replication %.1e; busy fraction %.6f +- %.6f |\n",
@@ -121,7 +119,7 @@ static int little(void)
     }
     Chart ch = {"Little's law, replication by replication", "measured arrival rate x mean time in system",
                 "time-average number in system L", 0, 14, 0, 14, NULL, 0, 7};
-    return svg_plot(path("little.svg"), &ch, s, 4);
+    return svg_plot(fig_path("little.svg"), &ch, s, 4);
 }
 
 int main(int argc, char **argv)
@@ -131,12 +129,12 @@ int main(int argc, char **argv)
         return 2;
     }
     snprintf(dir, sizeof dir, "%s", argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         return 1;
     }
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); do not "
                     "edit by hand.\n\n| Figure | Point | Value |\n|---|---|---|\n");
-    int rc = mean_time() | little();
+    int rc = mean_time() | little() | figs_erlang() | figs_lru() | figs_sched() | figs_aimd() | figs_reliability();
     return (fclose(values) == 0 && rc == 0) ? 0 : 1;
 }
