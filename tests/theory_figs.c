@@ -135,6 +135,6 @@ int main(int argc, char **argv)
     }
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); do not "
                     "edit by hand.\n\n| Figure | Point | Value |\n|---|---|---|\n");
-    int rc = mean_time() | little() | figs_erlang() | figs_lru() | figs_sched();
+    int rc = mean_time() | little() | figs_erlang() | figs_lru() | figs_sched() | figs_aimd();
     return (fclose(values) == 0 && rc == 0) ? 0 : 1;
 }

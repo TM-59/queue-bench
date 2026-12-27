@@ -14,6 +14,7 @@ Why the models are correct, from the repository alone: every law and formula the
 2. [The M/M/c queue and the Erlang C formula](02-mmc-erlang.md) — the probability that a customer has to wait for one of several servers, and how long the wait then is
 3. [Hit rates of an LRU cache](03-lru-che.md) — the exact hit rate for a few items, and the Che approximation for many
 4. [CPU scheduling](04-scheduling.md) — why the shortest job goes first, and what preemption and round robin change
+5. [TCP congestion control](05-aimd.md) — how additive increase and multiplicative decrease tie the throughput to the square root of the loss rate
 
 ## How the pieces depend on each other
 
@@ -26,6 +27,7 @@ flowchart TD
     S05["S05 LRU under independent requests: exact hit rate as a sum over the contents"] --> S06["S06 Che approximation: one characteristic time for all items"]
     S01 --> S08
     S07["S07 shortest job first: least mean wait of jobs ready together"] --> S08["S08 arrivals: shortest remaining time is least; round robin shares equally"]
+    S09["S09 periodic losses: 1.22 MSS / (RTT sqrt p)"] --> S10["S10 random losses: 1.31 MSS / (RTT sqrt p)"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -40,6 +42,8 @@ flowchart TD
 | S06 | With $t_C$ from $\sum (1 - e^{-q_i t_C}) = C$ the hit rate is close to $\sum q_i (1 - e^{-q_i t_C})$ | [3](03-lru-che.md) | `figures/lru-che.svg` | `src/lru.c#che_time`, `src/lru.c#che_hit_rate`, `src/lru.c#lru_simulate` | `tests/test_lru.c#test_che_time`, `tests/test_lru.c#test_che_hit_rate` |
 | S07 | For jobs ready together, increasing order of processor time gives the least mean wait, $\frac{1}{n} \sum_k (n - k)\, p_{(k)}$ | [4](04-scheduling.md) | `figures/sched-batch.svg` | `src/sched.c#sched_run` | `tests/test_sched.c#test_sched_by_hand`, `tests/test_sched.c#test_sjf_is_least` |
 | S08 | With arrivals the shortest remaining time gives the least mean wait; round robin with quantum $q$ ends job $k$ at $\sum_j \min(p_j, p_k)$ up to $(n - 1) q$ | [4](04-scheduling.md) | `figures/sched-load.svg` | `src/sched.c#sched_run` | `tests/test_sched.c#test_srtf_is_least`, `tests/test_sched.c#test_round_robin_shares` |
+| S09 | With every $(1/p)$-th segment lost, AIMD carries $\sqrt{3/2}\, \mathrm{MSS} / (\mathrm{RTT} \sqrt p)$ | [5](05-aimd.md) | `figures/aimd-window.svg` | `src/aimd.c#aimd_periodic`, `src/aimd.c#aimd_simulate` | `tests/test_aimd.c#test_aimd_periodic` |
+| S10 | With independent random losses the constant is $1.3098\dots$ | [5](05-aimd.md) | `figures/aimd-throughput.svg` | `src/aimd.c#aimd_random`, `src/aimd.c#aimd_simulate` | `tests/test_aimd.c#test_aimd_random` |
 
 ## Simulation runs and confidence intervals
 
@@ -79,6 +83,9 @@ Every simulation starts from outputs filled with NaN, a value that is not a numb
 | `test_srtf_is_least` | 2000 workloads of 50 jobs arriving at 80 % load: shortest remaining time not above the other three on each; shortest job first below first come first served and round robin on average | 10⁻¹² |
 | `test_round_robin_shares` | quanta 0.1, 0.01, 0.001, 100 workloads of 50 jobs: completion times against $\sum_j \min(p_j, p_k)$ | $(n - 1)\, q$ |
 | `test_sched_refuses` | no jobs, negative arrivals, empty bursts, no quantum, an unknown policy | exact |
+| `test_aimd_periodic` | the law against $1/p$ segments in $W/2$ round trips; the simulated sawtooth against the law for $p = 10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}$; the constant against 1.22 | 10⁻¹² relative; 5 % at $10^{-2}$, 1 % below; rounding |
+| `test_aimd_random` | the constant against a numerical integral and 1.31; 20 replications at $p = 10^{-3}$ and $10^{-4}$ against the law | 10⁻¹⁰ relative; rounding; 99.9 % interval, half-width at most 1.5 % and 3 % |
+| `test_aimd_refuses` | loss rates outside $(0, 1)$ and no losses return NaN | exact |
 
 ## Public functions that state no law
 

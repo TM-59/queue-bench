@@ -43,6 +43,12 @@ The order in which jobs get the processor does not change the work but changes t
 
 ![Mean wait of four policies against the load](docs/theory/figures/sched-load.svg)
 
+### TCP congestion control
+
+A TCP sender adds one segment per round trip to its window and halves it at every loss. Its throughput then falls with the square root of the loss rate $p$: $1.22\, \mathrm{MSS} / (\mathrm{RTT} \sqrt p)$ when losses come at regular distances and $1.31\, \mathrm{MSS} / (\mathrm{RTT} \sqrt p)$ when they are random. `aimd_simulate` plays the window segment by segment ([src/aimd.c](src/aimd.c), theory in [docs/theory/05-aimd.md](docs/theory/05-aimd.md)) and is within 0.018 % of the first law at $p = 10^{-3}$ and below; the second lies inside the 99.9 % intervals of 20 replications.
+
+![Throughput times the square root of the loss rate](docs/theory/figures/aimd-throughput.svg)
+
 ## Running
 
 ```sh
@@ -57,7 +63,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Computer and systems engineering: TCP congestion control (AIMD), Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
+Computer and systems engineering: Series and parallel reliability, Weibull lifetimes and MTBF, Consistent hashing load balance, Amdahl's law.
 
 ## License
 

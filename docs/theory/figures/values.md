@@ -81,3 +81,11 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | sched-load.svg | load 0.7, 2000 jobs | mean wait 2.356 first come first served, 1.318 shortest job first, 0.879 shortest remaining time, 2.352 round robin; M/M/1 2.333 |
 | sched-load.svg | load 0.8, 2000 jobs | mean wait 4.106 first come first served, 1.913 shortest job first, 1.378 shortest remaining time, 4.101 round robin; M/M/1 4.000 |
 | sched-load.svg | load 0.9, 2000 jobs | mean wait 8.277 first come first served, 3.025 shortest job first, 2.399 shortest remaining time, 8.281 round robin; M/M/1 9.000 |
+| aimd-window.svg | p = 0.001, periodic losses | window between 25.82 and 51.65 segments; W / 2 = 25.82, W = 51.64 |
+| aimd-throughput.svg | p = 0.0001 | periodic losses 122.472 segments per round trip (law 122.474), random losses 130.361 (law 130.983) |
+| aimd-throughput.svg | p = 0.000316 | periodic losses 68.866 segments per round trip (law 68.872), random losses 73.406 (law 73.657) |
+| aimd-throughput.svg | p = 0.001 | periodic losses 38.723 segments per round trip (law 38.730), random losses 41.374 (law 41.421) |
+| aimd-throughput.svg | p = 0.00316 | periodic losses 21.760 segments per round trip (law 21.779), random losses 23.232 (law 23.292) |
+| aimd-throughput.svg | p = 0.01 | periodic losses 12.226 segments per round trip (law 12.247), random losses 13.098 (law 13.098) |
+| aimd-throughput.svg | p = 0.0316 | periodic losses 6.891 segments per round trip (law 6.887), random losses 7.319 (law 7.366) |
+| aimd-throughput.svg | p = 0.1 | periodic losses 3.805 segments per round trip (law 3.873), random losses 4.039 (law 4.142) |

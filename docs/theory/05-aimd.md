@@ -20,7 +20,7 @@ $$B = \sqrt{\tfrac{3}{2}}\; \frac{\mathrm{MSS}}{\mathrm{RTT}\, \sqrt{p}} \approx
 
 **Code.** `aimd_periodic` in `src/aimd.c`; `aimd_simulate` with seed 0 plays the window segment by segment: a segment takes $1/w$ of a round trip, and its acknowledgment adds $1/w$ to $w$.
 
-**Check.** `test_aimd_periodic`: the simulated throughput is within 1 % of the law for $p = 10^{-3}, 10^{-4}, 10^{-5}$ and within 5 % for $p = 10^{-2}$; the constant rounds to the 1.22 of Table 1 of the paper.
+**Check.** `test_aimd_periodic`: the simulated throughput is within 1 % of the law for $p = 10^{-3}, 10^{-4}, 10^{-5}$ and within 5 % for $p = 10^{-2}$; the constant rounds to the 1.22 of Table 1 of the paper. Measured: 0.018 % at $10^{-3}$ and less below, 0.17 % at $10^{-2}$.
 
 ## S10 — Random losses: 1.31 MSS / (RTT √p)
 
@@ -28,9 +28,9 @@ $$B = \sqrt{\tfrac{3}{2}}\; \frac{\mathrm{MSS}}{\mathrm{RTT}\, \sqrt{p}} \approx
 
 $$B = c\, \frac{\mathrm{MSS}}{\mathrm{RTT}\, \sqrt{p}}, \qquad c = \sqrt{\frac{2}{\pi}} \prod_{k=0}^{\infty} \frac{1 - 4^{-(k+1)}}{1 - \frac{1}{2}\, 4^{-k}} = 1.3098\dots$$
 
-![Throughput against the loss rate](figures/aimd-throughput.svg)
+![Throughput times the square root of the loss rate](figures/aimd-throughput.svg)
 
-*Figure: throughput in segments per round trip against the loss rate, on logarithmic axes: the two laws (lines) and `aimd_simulate` (dots).*
+*Figure: throughput in segments per round trip, multiplied by $\sqrt p$, against the logarithm of the loss rate: the two laws, which make it a constant (lines), and `aimd_simulate` (dots). Above $p = 0.01$ the window is only a few segments and the simulation leaves the laws.*
 
 **Assumptions and where they break.** Those of S09, and losses that do not depend on the window. Drops at a full queue come when the window is large, which makes them more regular than random ones.
 
@@ -42,4 +42,4 @@ where the last step is Ramanujan's integral for such products; the test evaluate
 
 **Code.** `aimd_random` in `src/aimd.c`; `aimd_simulate` with a seed other than 0 draws the distance of the losses from the geometric distribution.
 
-**Check.** `test_aimd_random`: the constant agrees with the integral, evaluated by the trapezoidal rule, to $1 \times 10^{-10}$ relative and rounds to 1.31; the law lies inside the 99.9 % interval of 20 replications for $p = 10^{-3}$ (5000 losses each, half-width at most 1.5 %) and $p = 10^{-4}$ (1000 losses each, at most 3 %). `test_aimd_refuses`: bad input is refused.
+**Check.** `test_aimd_random`: the constant agrees with the integral, evaluated by the trapezoidal rule, to $1 \times 10^{-10}$ relative and rounds to 1.31; the law lies inside the 99.9 % interval of 20 replications for $p = 10^{-3}$ (5000 losses each, half-width at most 1.5 %) and $p = 10^{-4}$ (1000 losses each, at most 3 %). `test_aimd_refuses`: bad input is refused. Measured: $41.39 \pm 0.31$ against 41.42 and $131.6 \pm 2.1$ against 131.0 segments per round trip.
