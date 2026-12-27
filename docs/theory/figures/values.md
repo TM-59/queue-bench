@@ -16,3 +16,28 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | little.svg | rho = 0.5, mu = 1, 20 replications | L - lambda W = -0.0000023 +- 0.0000070, largest abs(L - lambda W) / L in one replication 3.3e-05; busy fraction 0.499812 +- 0.001256 |
 | little.svg | rho = 0.8, mu = 1, 20 replications | L - lambda W = 0.0000167 +- 0.0001792, largest abs(L - lambda W) / L in one replication 2.1e-04; busy fraction 0.799798 +- 0.001691 |
 | little.svg | rho = 0.9, mu = 1, 20 replications | L - lambda W = -0.0000006 +- 0.0001700, largest abs(L - lambda W) / L in one replication 6.4e-05; busy fraction 0.899933 +- 0.001739 |
+| erlang-c.svg | c = 1, rho = 0.3, mu = 1 | waiting probability 0.30000, simulated 0.30011; mean wait 0.42857, simulated 0.42805 |
+| erlang-c.svg | c = 1, rho = 0.5, mu = 1 | waiting probability 0.50000, simulated 0.50020; mean wait 1.00000, simulated 0.99868 |
+| erlang-c.svg | c = 1, rho = 0.7, mu = 1 | waiting probability 0.70000, simulated 0.70008; mean wait 2.33333, simulated 2.32720 |
+| erlang-c.svg | c = 1, rho = 0.9, mu = 1 | waiting probability 0.90000, simulated 0.90012; mean wait 9.00000, simulated 8.93715 |
+| erlang-c.svg | c = 2, rho = 0.3, mu = 1 | waiting probability 0.13846, simulated 0.13842; mean wait 0.09890, simulated 0.09869 |
+| erlang-c.svg | c = 2, rho = 0.5, mu = 1 | waiting probability 0.33333, simulated 0.33351; mean wait 0.33333, simulated 0.33270 |
+| erlang-c.svg | c = 2, rho = 0.7, mu = 1 | waiting probability 0.57647, simulated 0.57658; mean wait 0.96078, simulated 0.95790 |
+| erlang-c.svg | c = 2, rho = 0.9, mu = 1 | waiting probability 0.85263, simulated 0.85270; mean wait 4.26316, simulated 4.23160 |
+| erlang-c.svg | c = 5, rho = 0.3, mu = 1 | waiting probability 0.02014, simulated 0.02006; mean wait 0.00575, simulated 0.00571 |
+| erlang-c.svg | c = 5, rho = 0.5, mu = 1 | waiting probability 0.13037, simulated 0.13033; mean wait 0.05215, simulated 0.05201 |
+| erlang-c.svg | c = 5, rho = 0.7, mu = 1 | waiting probability 0.37784, simulated 0.37744; mean wait 0.25189, simulated 0.25069 |
+| erlang-c.svg | c = 5, rho = 0.9, mu = 1 | waiting probability 0.76249, simulated 0.76245; mean wait 1.52499, simulated 1.51345 |
+| erlang-c.svg | c = 10, rho = 0.3, mu = 1 | waiting probability 0.00116, simulated 0.00117; mean wait 0.00017, simulated 0.00017 |
+| erlang-c.svg | c = 10, rho = 0.5, mu = 1 | waiting probability 0.03611, simulated 0.03590; mean wait 0.00722, simulated 0.00717 |
+| erlang-c.svg | c = 10, rho = 0.7, mu = 1 | waiting probability 0.22173, simulated 0.22100; mean wait 0.07391, simulated 0.07343 |
+| erlang-c.svg | c = 10, rho = 0.9, mu = 1 | waiting probability 0.66873, simulated 0.66850; mean wait 0.66873, simulated 0.66277 |
+| wait-tail.svg | c = 1, rho = 0.8, t = 0.000 | P(wait > t) = 0.80000, simulated 0.80004 |
+| wait-tail.svg | c = 1, rho = 0.8, t = 5.000 | P(wait > t) = 0.29430, simulated 0.29295 |
+| wait-tail.svg | c = 1, rho = 0.8, t = 10.000 | P(wait > t) = 0.10827, simulated 0.10698 |
+| wait-tail.svg | c = 2, rho = 0.8, t = 0.000 | P(wait > t) = 0.71111, simulated 0.71105 |
+| wait-tail.svg | c = 2, rho = 0.8, t = 4.625 | P(wait > t) = 0.11181, simulated 0.11054 |
+| wait-tail.svg | c = 2, rho = 0.8, t = 9.250 | P(wait > t) = 0.01758, simulated 0.01745 |
+| wait-tail.svg | c = 5, rho = 0.8, t = 0.000 | P(wait > t) = 0.55411, simulated 0.55372 |
+| wait-tail.svg | c = 5, rho = 0.8, t = 1.850 | P(wait > t) = 0.08713, simulated 0.08605 |
+| wait-tail.svg | c = 5, rho = 0.8, t = 3.700 | P(wait > t) = 0.01370, simulated 0.01371 |

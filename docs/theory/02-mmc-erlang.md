@@ -24,7 +24,7 @@ For $c = 1$ this is the M/M/1 queue: $C = \rho$.
 
 **Code.** `erlang_c` in `src/erlang.c` uses the recursion of the Erlang B formula, $B_0 = 1$, $B_n = a B_{n-1} / (n + a B_{n-1})$, and $C = B_c / (1 - \rho(1 - B_c))$, so that no factorial overflows. `mmc_theory` returns the averages. `mmc_simulate` keeps the time at which each server becomes free; a customer takes the one that is free first.
 
-**Check.** `test_erlang_c`: 1900 pairs of $c \le 100$ and $\rho$ against the formula summed term by term, to $1 \times 10^{-12}$ relative; $C(1, a) = a$; the ten values of Table 5.1 of Adan and Resing ($\rho = 0.9$) to the two decimals printed there. `test_mmc_theory`: the averages at another service rate. `test_mmc_simulation`: for $(c, \rho) = (1, 0.8), (2, 0.7), (5, 0.8), (10, 0.9)$ the formula lies inside the 99.9 % interval of the simulated fraction of customers that wait, and $W_q$ inside that of the mean wait, with half-widths of at most 3 % and 8 %.
+**Check.** `test_erlang_c`: 1900 pairs of $c \le 100$ and $\rho$ against the formula summed term by term, to $1 \times 10^{-12}$ relative; $C(1, a) = a$; the ten values of Table 5.1 of Adan and Resing ($\rho = 0.9$) to the two decimals printed there. `test_mmc_theory`: the averages at another service rate. `test_mmc_simulation`: for $(c, \rho) = (1, 0.8), (2, 0.7), (5, 0.8), (10, 0.9)$ the formula lies inside the 99.9 % interval of the simulated fraction of customers that wait, and $W_q$ inside that of the mean wait, with half-widths of at most 3 % and 8 %. Measured: the sum within $2.5 \times 10^{-15}$; waiting probabilities 0.80004 ± 0.00145, 0.57658 ± 0.00165, 0.55372 ± 0.00270 and 0.66850 ± 0.00439 against 0.80000, 0.57647, 0.55411 and 0.66873.
 
 ## S04 — Those who wait, wait an exponential time
 
@@ -44,4 +44,4 @@ A customer who has to wait at all waits $1 / (c\mu - \lambda)$ on average, whate
 
 **Code.** `mmc_wait_tail` in `src/erlang.c`; `mmc_simulate` counts the customers who wait longer than a given time.
 
-**Check.** `test_wait_tail`: the tail at four times against the formula, to $1 \times 10^{-12}$ relative, and its integral, by Simpson's rule, against $W_q$ to $1 \times 10^{-9}$. `test_mmc_simulation`: the fraction of customers that wait longer than $1 / (c\mu - \lambda)$ has $C(c, a) / e$ inside its 99.9 % interval, with a half-width of at most 8 %. `test_erlang_refuses`: bad input is refused.
+**Check.** `test_wait_tail`: the tail at four times against the formula, to $1 \times 10^{-12}$ relative, and its integral, by Simpson's rule, against $W_q$ to $1 \times 10^{-9}$. `test_mmc_simulation`: the fraction of customers that wait longer than $1 / (c\mu - \lambda)$ has $C(c, a) / e$ inside its 99.9 % interval, with a half-width of at most 8 %. `test_erlang_refuses`: bad input is refused. Measured: tail within $4.5 \times 10^{-16}$, integral within $5.6 \times 10^{-11}$.

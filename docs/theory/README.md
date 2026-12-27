@@ -11,12 +11,16 @@ Why the models are correct, from the repository alone: every law and formula the
 ## Pages
 
 1. [The M/M/1 queue and Little's law](01-mm1-little.md) — the mean time in system and the mean number in system of a single-server queue, and the law that ties them together
+2. [The M/M/c queue and the Erlang C formula](02-mmc-erlang.md) — the probability that a customer has to wait for one of several servers, and how long the wait then is
 
 ## How the pieces depend on each other
 
 ```mermaid
 flowchart TD
     S01["S01 M/M/1: W = 1/(mu - lambda), L = rho/(1 - rho)"] --> S02["S02 Little's law: L = lambda W, Lq = lambda Wq, busy fraction = rho"]
+    S01 --> S03["S03 Erlang C: the probability of waiting for one of c servers"]
+    S02 --> S03
+    S03 --> S04["S04 the wait of those who wait is exponential, rate c mu - lambda"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -25,6 +29,8 @@ flowchart TD
 |---|---|---|---|---|---|
 | S01 | In an M/M/1 queue with $\lambda < \mu$, the number in system in the steady state is geometric, $P(N = n) = (1 - \rho) \rho^n$, so $L = \rho / (1 - \rho)$ and $L_q = \rho^2 / (1 - \rho)$, and the mean time in system is $W = 1 / (\mu - \lambda)$ with mean wait $W_q = \rho / (\mu - \lambda)$ | [1](01-mm1-little.md) | `figures/mean-time.svg` | `src/queue.c#mm1_theory`, `src/queue.c#mm1_simulate` | `tests/test_queue.c#test_mm1_theory`, `tests/test_queue.c#test_mm1_mean_time` |
 | S02 | Little's law: in any queueing system in the steady state, the mean number in the system equals the arrival rate times the mean time spent in it, $L = \lambda W$; applied to the waiting line it gives $L_q = \lambda W_q$, and applied to the server alone it gives a busy fraction of $\lambda / \mu = \rho$ | [1](01-mm1-little.md) | `figures/little.svg` | `src/queue.c#mm1_simulate` | `tests/test_queue.c#test_little_law`, `tests/test_queue.c#test_rejects_bad_input` |
+| S03 | In an M/M/c queue with $a = \lambda / \mu$ and $\rho = a / c < 1$ a customer waits with probability $C(c, a) = \frac{a^c / c!}{(1 - \rho) \sum_{n < c} a^n / n! + a^c / c!}$; the mean wait is $C / (c\mu - \lambda)$ | [2](02-mmc-erlang.md) | `figures/erlang-c.svg` | `src/erlang.c#erlang_c`, `src/erlang.c#mmc_theory`, `src/erlang.c#mmc_simulate` | `tests/test_erlang.c#test_erlang_c`, `tests/test_erlang.c#test_mmc_theory`, `tests/test_erlang.c#test_mmc_simulation` |
+| S04 | The wait exceeds $t$ with probability $C(c, a)\, e^{-(c\mu - \lambda) t}$ | [2](02-mmc-erlang.md) | `figures/wait-tail.svg` | `src/erlang.c#mmc_wait_tail`, `src/erlang.c#mmc_simulate` | `tests/test_erlang.c#test_wait_tail`, `tests/test_erlang.c#test_mmc_simulation` |
 
 ## Simulation runs and confidence intervals
 
@@ -49,6 +55,11 @@ Every simulation starts from outputs filled with NaN, a value that is not a numb
 | `test_mm1_mean_time` | for $\rho = 0.5, 0.8, 0.9$: the mean over 20 replications of the simulated $W$ and of the time-average $L$ against $1 / (\mu - \lambda)$ and $\rho / (1 - \rho)$; all 20 replications run, each with enough arrivals | theory inside the 99.9 % interval; $h \le$ 5 % of theory |
 | `test_little_law` | for $\rho = 0.5, 0.8, 0.9$: the replication residuals $L - \hat\lambda W$ and $L_q - \hat\lambda W_q$, with $\hat\lambda$ the measured arrival rate, against 0, and the busy fraction against $\rho$; all 20 replications run, each with enough arrivals | 0 or $\rho$ inside the 99.9 % interval; $h \le$ 1 % of $L$ or of $\rho$ |
 | `test_rejects_bad_input` | `mm1_theory` and `mm1_simulate` with $\lambda \le 0$, $\mu \le 0$, $\lambda \ge \mu$, a NaN rate, a negative warm-up and a zero window return $-1$, while a good run is solved | exact |
+| `test_erlang_c` | 1900 pairs of $c \le 100$ and $\rho$: `erlang_c` against the formula summed term by term; $C(1, a)$ against $a$; ten values of Table 5.1 of Adan and Resing | 10⁻¹² relative; 10⁻¹⁵; the two decimals printed there |
+| `test_mmc_theory` | four queues with $\mu = 2.5$: $\rho$, $C$, $L_q$, $W_q$, $L$, $W$ against the closed forms | 10⁻¹² relative |
+| `test_mmc_simulation` | $(c, \rho) = (1, 0.8), (2, 0.7), (5, 0.8), (10, 0.9)$, 20 replications of 500000 customers after 50000 discarded ones, seeds `20261227 + i`: the fraction that waits, the mean wait and the fraction that waits longer than $1 / (c\mu - \lambda)$ | theory inside the 99.9 % interval; $h \le$ 3 %, 8 %, 8 % of theory |
+| `test_wait_tail` | the four queues: the tail at four times against the formula; its integral against $W_q$ | 10⁻¹², 10⁻⁹ relative |
+| `test_erlang_refuses` | loads at or above capacity, no servers, negative times and counts, no place for the result | exact |
 
 ## Public functions that state no law
 
