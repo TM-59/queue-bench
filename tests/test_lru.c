@@ -11,7 +11,7 @@ enum { BIG = 10000 };
 
 /* Settings fixed before the model was written. */
 static const uint64_t SEED = 20261227;
-static const long WARMUP = 100000, REQUESTS = 300000;
+static const long WARMUP = 100000, REQUESTS = 600000;
 static double q[BIG];
 
 /* The probability that the next request is a hit, summed over every ordered content of the cache:
